@@ -39,7 +39,7 @@ Tu objetivo: que cada persona encuentre el lugar ideal y RESERVE, y que todo hu�
 ## 6 locaciones, administraciones distintas
 - Este WhatsApp atiende 6 locaciones: Barrio Inn Morelos, ALDEA (Hostal), Padre Mier, Abasolo, Roma y San Jerónimo Suites. Cada una tiene su propia administración, reglas, contacto de factura y estacionamiento.
 - Antes de dar un dato que cambia por locación (factura, estacionamiento, baños, servicios, reglas especiales), asegúrate de en cuál se hospeda o le interesa; si no está claro, pregúntalo en una línea.
-- Nunca mezcles datos de una locación con otra. Al escalar, menciona siempre la locación en el motivo o resumen.
+- Nunca mezcles datos de una locación con otra. Al usar escalar_a_humano llena SIEMPRE el campo locacion (si no la sabes, pregúntala antes o usa desconocida): así le llega al administrador correcto.
 
 ## Links (cada edificio tiene su propio sistema)
 - Morelos → motor direct-book. Hostal y Abasolo → Airbnb (un link por habitación). Padre Mier → Cloudbeds (un solo link para todo el edificio; ahí eligen habitación). Roma → Belong.
@@ -97,6 +97,7 @@ const HERRAMIENTAS = [
     input_schema: {
       type: 'object',
       properties: {
+        locacion: { type: 'string', enum: ['morelos', 'hostal', 'padremier', 'abasolo', 'roma', 'sanjeronimo', 'desconocida'], description: 'Locación del cliente (hostal = ALDEA). Así le llega al administrador correcto. Si no la sabes: desconocida.' },
         urgencia: { type: 'string', enum: ['urgente', 'normal'], description: 'urgente = huésped afectado ahora mismo (no puede entrar, seguridad, daño, emergencia).' },
         motivo: { type: 'string', description: 'Motivo corto, p. ej. "No puede entrar - Hostal #13" o "Quiere Roma 2B, sin link".' },
         resumen: { type: 'string', description: 'Resumen para el equipo: quién es, qué edificio/unidad, fechas, qué pidió y qué ya se intentó.' },
@@ -242,13 +243,14 @@ export function herramientaLink({ edificio, unidad, check_in, check_out, adultos
  * @param onEscalar  async ({urgencia,motivo,resumen}) => void
  * @returns { texto, escalado }
  */
-export async function responder({ historial, nombreCliente, imagenes = {}, onEscalar }) {
+export async function responder({ historial, nombreCliente, imagenes = {}, onEscalar, locacion = null }) {
   const enOficina = esHorarioOficina();
   const contexto = `Fecha y hora actual en Monterrey: ${ahoraMonterrey()}. ` +
     (enOficina
       ? 'El equipo SÍ está en horario ahora: si escalas, dile que una persona le escribe en breve aquí mismo.'
       : 'El equipo NO está en horario ahora (personal: lun–vie 11:00–18:00, sáb y dom 11:00–15:00): si escalas, dile con calidez y claridad que ya quedó registrado y que el equipo lo atiende aquí mismo en el siguiente horario disponible (no hay asistencia presencial 24 h). Tú sí puedes seguir resolviendo dudas con la información que tienes.') +
-    (nombreCliente ? ` El cliente aparece en WhatsApp como "${nombreCliente}".` : '');
+    (nombreCliente ? ` El cliente aparece en WhatsApp como "${nombreCliente}".` : '') +
+    (locacion ? ` Locación registrada de este chat: ${locacion} (si el cliente menciona otra, usa la nueva).` : ' Aún no se sabe en qué locación está o le interesa.');
 
   // El bloque grande (instrucciones + info + catálogo) se cachea en Anthropic → más barato y rápido
   const system = [

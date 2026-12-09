@@ -10,6 +10,7 @@ import { CONFIG, esHorarioOficina } from './config.js';
 import * as db from './db.js';
 import * as wa from './whatsapp.js';
 import { responder } from './agente.js';
+import { detectarLocacion } from './conocimiento.js';
 
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 const ahoraISO = () => new Date().toISOString();
@@ -79,7 +80,9 @@ export async function procesarMensajeCliente(msg, contacto) {
   if (duplicado) return { accion: 'duplicado' };
 
   const previo = await db.obtenerChat(wa_id);
+  const locDetectada = detectarLocacion(extraido.texto);
   const chat = await db.guardarChat(wa_id, {
+    ...(locDetectada ? { locacion: locDetectada } : {}),
     nombre: nombre || previo?.nombre || null,
     ultimo_mensaje_at: ahoraISO(),
     ultimo_mensaje: (extraido.texto || `[${extraido.tipo}]`).slice(0, 200),
@@ -115,9 +118,10 @@ export async function procesarMensajeCliente(msg, contacto) {
   let respuesta;
   try {
     respuesta = await responder({
-      historial: hist, nombreCliente: chat.nombre, imagenes,
-      onEscalar: async ({ urgencia = 'normal', motivo = 'Requiere atención', resumen = '' }) => {
-        await db.guardarChat(wa_id, { necesita_humano: true, urgencia, motivo_escalado: motivo, escalado_at: ahoraISO() });
+      historial: hist, nombreCliente: chat.nombre, imagenes, locacion: chat.locacion || null,
+      onEscalar: async ({ urgencia = 'normal', motivo = 'Requiere atención', resumen = '', locacion }) => {
+        const loc = locacion && locacion !== 'desconocida' ? { locacion } : {};
+        await db.guardarChat(wa_id, { ...loc, necesita_humano: true, urgencia, motivo_escalado: motivo, escalado_at: ahoraISO() });
         await db.guardarMensaje({ wa_id, rol: 'sistema', texto: `Escalado (${urgencia}): ${motivo} — ${resumen}`, tipo: 'nota' });
         await avisarEquipo({ wa_id, nombre: chat.nombre, urgencia, motivo, resumen });
       },

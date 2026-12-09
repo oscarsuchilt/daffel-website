@@ -294,6 +294,38 @@ Atiéndela igual que las demás. No la mezcles con Barrio Inn: sus políticas, f
 `.trim();
 
 // ═══════════════════════════════════════════════════════════════════
+// LOCACIONES (para separar administraciones en la bandeja)
+// ═══════════════════════════════════════════════════════════════════
+export const LOCACIONES = {
+  morelos: 'Morelos',
+  hostal: 'ALDEA',
+  padremier: 'Padre Mier',
+  abasolo: 'Abasolo',
+  roma: 'Roma',
+  sanjeronimo: 'San Jerónimo',
+};
+
+const PATRONES_LOCACION = [
+  ['sanjeronimo', /san\s*jer[oó]nimo|san\s*jemo|sanjemo/g],
+  ['hostal', /\baldea\b|\bhostal\b|\bfonda\b/g],
+  ['padremier', /padre\s*mier|\bpm\b/g],
+  ['abasolo', /abasolo/g],
+  ['roma', /\broma\b|pirineos/g],
+  ['morelos', /morelos/g],
+];
+
+// Devuelve el id de la locación mencionada en un texto (la última que aparece) o null
+export function detectarLocacion(texto) {
+  let t = String(texto || '').toLowerCase()
+    .replace(/(fonda|aldea)\s*(&|y)?\s*(aldea\s*)?morelos/g, 'aldea'); // "Fonda Morelos" = ALDEA, no Morelos
+  let mejor = null, pos = -1;
+  for (const [id, re] of PATRONES_LOCACION) {
+    for (const m of t.matchAll(re)) if (m.index > pos) { pos = m.index; mejor = id; }
+  }
+  return mejor;
+}
+
+// ═══════════════════════════════════════════════════════════════════
 // LINKS
 // ═══════════════════════════════════════════════════════════════════
 export function limpiarUrl(u) {

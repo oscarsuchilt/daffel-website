@@ -42,7 +42,12 @@ export async function guardarChat(wa_id, cambios) {
     mem.chats.set(wa_id, nuevo);
     return nuevo;
   }
-  const { data, error } = await sb().from('wa_chats').upsert(fila, { onConflict: 'wa_id' }).select().single();
+  let { data, error } = await sb().from('wa_chats').upsert(fila, { onConflict: 'wa_id' }).select().single();
+  // Si aún no se creó la columna "locacion" en Supabase, guardamos sin ella (el bot nunca se cae por esto)
+  if (error && 'locacion' in fila && /locacion/i.test(error.message || '')) {
+    const { locacion, ...resto } = fila;
+    ({ data, error } = await sb().from('wa_chats').upsert(resto, { onConflict: 'wa_id' }).select().single());
+  }
   falla(error, 'guardarChat');
   return data;
 }
