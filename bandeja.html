@@ -49,6 +49,15 @@ header{height:56px;background:#fff;border-bottom:1px solid var(--g200);display:f
 .filtros{display:flex;gap:.4rem;padding:.85rem 1rem;border-bottom:1px solid var(--g100);position:sticky;top:0;background:#fff;z-index:1}
 .f{font-size:12px;font-weight:600;padding:.35rem .8rem;border-radius:100px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;color:var(--g600)}
 .f.on{background:#111;color:#fff;border-color:#111}
+.filtros-loc{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem 1rem;border-bottom:1px solid var(--g100);background:#fff}
+.fl{font-size:11.5px;font-weight:600;padding:.28rem .7rem;border-radius:100px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;color:var(--g600);white-space:nowrap;display:flex;align-items:center;gap:.35rem}
+.fl .dot{width:8px;height:8px;border-radius:50%}
+.fl.on{background:#111;color:#fff;border-color:#111}
+.fl .n{font-size:10px;opacity:.7}
+.fl .pend{background:var(--amber);color:#fff;font-size:9.5px;font-weight:700;border-radius:100px;padding:0 .35rem}
+.loc{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.18rem .6rem;border-radius:100px;color:#fff}
+.loc-none{background:var(--g100);color:var(--g400)}
+.sel-loc{border:1.5px solid var(--g200);border-radius:100px;padding:.45rem .8rem;font-size:12.5px;font-weight:600;background:#fff;cursor:pointer;font-family:inherit}
 .item{padding:.85rem 1rem;border-bottom:1px solid var(--g100);cursor:pointer;display:flex;gap:.75rem;align-items:flex-start}
 .item:hover{background:var(--g50)}
 .item.sel{background:var(--g100)}
@@ -123,6 +132,7 @@ header{height:56px;background:#fff;border-bottom:1px solid var(--g200);display:f
         <button class="f" data-f="atender">Por atender</button>
         <button class="f" data-f="humano">Con humano</button>
       </div>
+      <div class="filtros-loc" id="filtrosLoc"></div>
       <div id="lista"></div>
     </aside>
     <section class="chat" id="chat">
@@ -137,6 +147,30 @@ let TOKEN = '';
 let chats = [];
 let actual = null;
 let filtro = 'todos';
+let filtroLoc = 'todas';
+const LOC = {
+  morelos:     { n: 'Morelos',      c: '#2563eb' },
+  hostal:      { n: 'ALDEA',        c: '#0f8a6a' },
+  padremier:   { n: 'Padre Mier',   c: '#7c3aed' },
+  abasolo:     { n: 'Abasolo',      c: '#d97706' },
+  roma:        { n: 'Roma',         c: '#db2777' },
+  sanjeronimo: { n: 'San Jerónimo', c: '#6b4f3a' },
+};
+function pillLoc(id){
+  const l = LOC[id];
+  return l ? `<span class="loc" style="background:${l.c}">${l.n}</span>` : '<span class="loc loc-none">Sin locación</span>';
+}
+function pintarFiltrosLoc(){
+  const cuenta = k => chats.filter(c => k === 'sin' ? !LOC[c.locacion] : c.locacion === k).length;
+  const pend = k => chats.filter(c => c.necesita_humano && (k === 'sin' ? !LOC[c.locacion] : c.locacion === k)).length;
+  const op = [['todas','Todas',null], ...Object.entries(LOC).map(([k,v]) => [k, v.n, v.c]), ['sin','Sin locación','#bbb']];
+  $('filtrosLoc').innerHTML = op.map(([k,n,c]) => {
+    const p = k === 'todas' ? 0 : pend(k);
+    const total = k === 'todas' ? chats.length : cuenta(k);
+    return `<button class="fl${filtroLoc===k?' on':''}" data-l="${k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${n} <span class="n">${total}</span>${p?`<span class="pend" title="Por atender">${p}</span>`:''}</button>`;
+  }).join('');
+  $('filtrosLoc').querySelectorAll('.fl').forEach(b => b.onclick = () => { filtroLoc = b.dataset.l; pintarLista(); });
+}
 let timer = null;
 let firma = '';
 
@@ -208,14 +242,17 @@ document.querySelectorAll('.f').forEach(b => b.onclick = () => {
 
 function pintarLista(){
   let lista = chats;
-  if(filtro === 'atender') lista = chats.filter(c => c.necesita_humano);
-  if(filtro === 'humano') lista = chats.filter(botPausado);
+  if(filtro === 'atender') lista = lista.filter(c => c.necesita_humano);
+  if(filtro === 'humano') lista = lista.filter(botPausado);
+  if(filtroLoc === 'sin') lista = lista.filter(c => !LOC[c.locacion]);
+  else if(filtroLoc !== 'todas') lista = lista.filter(c => c.locacion === filtroLoc);
+  pintarFiltrosLoc();
   lista = [...lista].sort((a,b) => (b.necesita_humano && b.urgencia==='urgente') - (a.necesita_humano && a.urgencia==='urgente') || (b.ultimo_mensaje_at||'').localeCompare(a.ultimo_mensaje_at||''));
   if(!lista.length){ $('lista').innerHTML = '<div class="vacio">Sin conversaciones aquí.</div>'; return; }
   $('lista').innerHTML = lista.map(c => {
     const nombre = c.nombre || tel(c.wa_id);
     const urg = c.necesita_humano && c.urgencia === 'urgente';
-    const tags = [];
+    const tags = [pillLoc(c.locacion)];
     if(c.necesita_humano) tags.push(urg ? '<span class="pill pill-red">Urgente</span>' : '<span class="pill pill-amber">Por atender</span>');
     tags.push(botPausado(c) ? '<span class="pill pill-gray">Humano</span>' : '<span class="pill pill-green">Bot</span>');
     return `<div class="item${actual===c.wa_id?' sel':''}${urg?' urg':''}" data-id="${esc(c.wa_id)}">
@@ -245,7 +282,7 @@ async function cargarChat(scroll){
   if(actual !== id) return;
   const c = d.chat || { wa_id: id };
   const ult = (d.mensajes||[]).slice(-1)[0];
-  const nuevaFirma = [id, ult && ult.id, (d.mensajes||[]).length, c.modo, c.pausado_hasta, c.necesita_humano].join('|');
+  const nuevaFirma = [id, ult && ult.id, (d.mensajes||[]).length, c.modo, c.pausado_hasta, c.necesita_humano, c.locacion].join('|');
   if(!scroll && nuevaFirma === firma) return; // nada cambió: no re-pintar (no perder el foco al escribir)
   firma = nuevaFirma;
   const idx = chats.findIndex(x => x.wa_id === id);
@@ -265,6 +302,10 @@ async function cargarChat(scroll){
         <div class="ch-sub">${esc(tel(id))} · ${pausado ? (c.pausado_hasta ? 'Bot pausado hasta ' + hora(c.pausado_hasta) : 'Bot pausado') : 'Bot respondiendo'}</div>
       </div>
       <div class="ch-actions">
+        <select class="sel-loc" id="selLoc" title="Locación de este chat">
+          <option value="">Sin locación</option>
+          ${Object.entries(LOC).map(([k,v]) => `<option value="${k}"${c.locacion===k?' selected':''}>${v.n}</option>`).join('')}
+        </select>
         <a class="btn btn-ghost" href="https://wa.me/${esc(id)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir en WhatsApp</a>
         ${pausado
           ? '<button class="btn btn-green" id="modoBtn" data-m="bot">Reactivar bot</button>'
@@ -281,6 +322,7 @@ async function cargarChat(scroll){
   const nuevo = document.querySelector('.msgs');
   if(scroll || cerca) nuevo.scrollTop = nuevo.scrollHeight;
   $('back').onclick = () => { actual = null; $('main').classList.remove('abierto'); pintarLista(); };
+  $('selLoc').onchange = async e => { await accion({ accion: 'locacion', wa_id: id, locacion: e.target.value }); };
   $('modoBtn').onclick = async e => { await accion({ accion: 'modo', wa_id: id, modo: e.target.dataset.m }); };
   if($('resueltoBtn')) $('resueltoBtn').onclick = async () => { await accion({ accion: 'resuelto', wa_id: id }); };
   $('enviar').onclick = enviar;
