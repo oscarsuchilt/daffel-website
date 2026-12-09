@@ -4,7 +4,7 @@
 // Aquí vive TODO lo que el bot sabe. Si cambia algo (un link, una regla,
 // una habitación nueva), se edita en este archivo y se sube a GitHub.
 // Fuente: anuncios de Airbnb, direct-book, Cloudbeds y Belong (nov-2026),
-// más lo que confirmó el equipo.
+// más los documentos oficiales de cada edificio que mandó el equipo (dic-2026).
 // ═══════════════════════════════════════════════════════════════════
 
 export const SITIO = 'https://www.barrioinn.com';
@@ -31,6 +31,14 @@ export const EDIFICIOS = {
     tipo: 'Suites por noche',
     direccion: 'Calle José María Morelos y Pavón 1091, Centro Histórico / Barrio Antiguo, Monterrey',
     resumen: 'Suites privadas, TODAS con baño privado, en pleno Barrio Antiguo rodeadas de bares, cafés y restaurantes.',
+    equipo: [
+      '14 habitaciones. Capacidad: individuales #3, #22, #24 → 1 persona; matrimoniales #2, #5, #6, #7, #23, Queen #21, #25, #26 y King #4, #20 → 2 personas. Sin visitas ni personas extra.',
+      'Todas con baño privado, Smart TV (sin cuentas de streaming abiertas: el huésped usa las suyas), ganchos, aire frío/calefacción y una toalla por huésped.',
+      'Sin elevador y sin guarda equipaje.',
+      'Canales oficiales: Airbnb, Booking.com y Expedia (buscar "Barrio Inn Morelos") y la página oficial (motor direct-book).',
+      'Factura: SÍ. Únicamente por WhatsApp con la Lic. Karina al +52 81 1908 8912 (mandar constancia de situación fiscal y a nombre de quién se hizo la reserva). Se emite dentro del mes hábil siguiente a la salida.',
+      'Estacionamiento: no hay propio. Gustavo Sánchez (externo, de confianza) asesora dónde dejar el auto: +52 483 100 6475.',
+    ],
     incluye: 'Baño privado con regadera, TV, aire acondicionado (mini split), escritorio, armario, amenidades de baño. Habitaciones libres de humo. Acceso autónomo con chapa digital.',
     comoReservar: [
       'Abrir el link, elegir fechas y número de huéspedes (sin fechas no aparecen precios).',
@@ -62,17 +70,25 @@ export const EDIFICIOS = {
 
   // ─────────────────────────────────────────────────────────────────
   hostal: {
-    nombre: 'Barrio Inn Hostal (Aldea / Fonda & Aldea Morelos)',
-    alias: ['Hostal', 'Aldea', 'Fonda', 'Fonda Morelos', 'Fonda & Aldea'],
+    nombre: 'Barrio Inn ALDEA (Hostal / Fonda & Aldea Morelos)',
+    alias: ['Hostal', 'Aldea', 'Barrio Inn Aldea', 'Fonda', 'Fonda Morelos', 'Fonda & Aldea'],
     sistema: 'airbnb',
     tipo: 'Habitaciones privadas por noche, estilo hostal con alberca',
     direccion: 'Barrio Antiguo, Monterrey. La entrada es por la Fonda Morelos (restaurante); la ubicación exacta llega en las instrucciones de Airbnb.',
     resumen: 'Habitaciones privadas con llave, ambiente de hostal con ALBERCA al aire libre, patio con mobiliario y parrilla, y entrada por la Fonda Morelos. La opción más económica para estar en el corazón del Barrio Antiguo.',
-    incluye: 'Habitación privada con llave, aire acondicionado y calefacción, Smart TV personal, WiFi de alta velocidad, café de cortesía, ropa de cama. Cocineta compartida (microondas, parrilla eléctrica, refrigerador, cafetera, tostadora). Plancha comunal. Alberca compartida al aire libre de 9:00 am a 12:30 am.',
-    banos: 'Baños COMPARTIDOS con regadera: 3 de hombres y 3 de mujeres. Ninguna habitación del Hostal tiene baño privado (si buscan baño privado, ofrece Morelos, Abasolo o las suites King de Padre Mier).',
+    incluye: 'Habitación privada con llave, aire frío y calefacción, Smart TV (sin cuentas de streaming abiertas: el huésped usa las suyas), ganchos, WiFi, una toalla por huésped. Cocina en la parte trasera SOLO para calentar en microondas y refrigerar (no es para cocinar). Plancha comunal en la cocina (no se lleva a las habitaciones). Secadora de cabello compartida en los baños. Alberca compartida al aire libre de 9:00 am a 12:30 am.',
+    banos: 'Habitaciones 1 a 13: baños COMPARTIDOS — 3 baños y 3 regaderas para hombres, 2 baños y 2 regaderas para mujeres. Las 2 suites King Size tienen su propia plancha, tabla y secadora. (Si buscan baño privado en cuarto sencillo, ofrece Morelos, Abasolo o las suites King de Padre Mier.)',
+    equipo: [
+      '15 habitaciones: #1 matrimonial (2 personas), #2 a #13 individuales (1 persona cada una) y 2 suites King Size (2 personas). Sin visitas ni personas extra, sin excepciones.',
+      'Canal oficial: SOLO Airbnb (buscar "Barrio Inn ALDEA"). No reservas directas ni pagos en efectivo o tarjeta en el lugar.',
+      'Factura: SÍ. Únicamente por correo a angelicagarza@notaria67.com con: recibo de Airbnb, constancia de situación fiscal (CFDI) y el correo donde quiere recibirla. Se emite dentro de los 5 días hábiles posteriores a la salida; el huésped debe revisar que sus datos estén completos y correctos.',
+      'Estacionamiento: no hay propio. Hay estacionamientos externos sobre la calle Francisco Naranjo (no son de Barrio Inn), aprox. $250 MXN, sujeto a cambios; confirmar horario y tarifa directo al llegar.',
+      'Sin elevador y sin guarda equipaje.',
+      'Personal de limpieza: lunes a viernes 11:00 am–5:00 pm, sábados y domingos 11:00 am–3:00 pm.',
+    ],
     reglas: [
       'Prohibidas las visitas: solo entran huéspedes de la reservación.',
-      'No hay early check-in ni late check-out: si quieren llegar antes, reservan la noche anterior; si quieren salir más tarde, una noche adicional.',
+      'No hay early check-in ni late check-out (ni pagado): si quieren llegar antes, reservan la noche anterior; si quieren salir más tarde, una noche adicional con 1 día de anticipación.',
       'No hay guarda de equipaje antes del check-in ni después del check-out.',
       'Cancelaciones: directamente con Airbnb, según la política de su reserva.',
     ],
@@ -102,6 +118,17 @@ export const EDIFICIOS = {
       'Llenar datos (nombre, país, correo, teléfono). Opcional: protección "Cancelar por cualquier motivo".',
       'Aceptar términos y pagar con tarjeta en la página segura de Cloudbeds.',
     ],
+    equipo: [
+      '16 habitaciones. Matrimoniales #1, #2, #10–#13 → 2 personas; individuales #3–#9 → 1 persona; Suites King #14, #15, #16 → 2 personas. Sin visitas ni personas extra.',
+      'Habitaciones 1 a 13: baños COMPARTIDOS (2 baños y 2 regaderas para hombres, 2 y 2 para mujeres) con secadora de cabello compartida; plancha comunal en el pasillo (no se mete a las habitaciones); cocina en planta baja SOLO para calentar en microondas y refrigerar (no es para cocinar).',
+      'Suites King 14, 15 y 16: baño privado, plancha y tabla propias, secadora propia y parrilla eléctrica.',
+      'Smart TV sin cuentas de streaming abiertas (el huésped usa las suyas), ganchos, aire frío/calefacción, una toalla por huésped.',
+      'Las oficinas de la planta baja son EXTERNAS (no son parte del hospedaje): pide amablemente no tocarles ni preguntarles nada.',
+      'Canales oficiales: Airbnb, Booking.com y Expedia (buscar "Barrio Inn PM") y la página oficial (Cloudbeds).',
+      'Factura: SÍ. Únicamente por correo a zonamrpp23@gmail.com con: recibo de Airbnb o comprobante de la plataforma, constancia de situación fiscal (CFDI) y el correo donde quiere recibirla. Se emite dentro de los 5 días hábiles posteriores a la salida.',
+      'Estacionamiento: no hay propio. Estacionamientos externos sobre la calle Francisco Naranjo (no son de Barrio Inn), aprox. $250 MXN, sujeto a cambios; confirmar directo al llegar.',
+      'Sin elevador y sin guarda equipaje.',
+    ],
     politicas: [
       'Se pide tarjeta al reservar; el saldo se cobra 2 días antes del check-in. Impuestos incluidos.',
       'Cancelación con reembolso total hasta 48 horas antes de la llegada; después de eso no hay reembolso.',
@@ -121,9 +148,9 @@ export const EDIFICIOS = {
       { n: '11', nombre: 'Habitación #11', cama: 'matrimonial', personas: 2, extras: 'baño compartido' },
       { n: '12', nombre: 'Habitación #12', cama: 'matrimonial', personas: 2, extras: 'baño compartido' },
       { n: '13', nombre: 'Habitación #13', cama: 'matrimonial', personas: 2, extras: 'baño compartido' },
-      { n: '14', nombre: 'Suite King #14', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, mini cocina con microondas y mini refri, área de comedor' },
-      { n: '15', nombre: 'Suite King #15', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, mini cocina con microondas y mini refri, área de comedor' },
-      { n: '16', nombre: 'Suite King #16', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, frigobar y ESCRITORIO (ideal para trabajar)' },
+      { n: '14', nombre: 'Suite King #14', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, mini cocina con microondas, mini refri y parrilla eléctrica, área de comedor, plancha y secadora propias' },
+      { n: '15', nombre: 'Suite King #15', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, mini cocina con microondas, mini refri y parrilla eléctrica, área de comedor, plancha y secadora propias' },
+      { n: '16', nombre: 'Suite King #16', cama: 'king', personas: 2, extras: 'BAÑO PRIVADO, frigobar, parrilla eléctrica y ESCRITORIO (ideal para trabajar), plancha y secadora propias' },
     ],
   },
 
@@ -135,17 +162,26 @@ export const EDIFICIOS = {
     tipo: 'Suites minimalistas por noche (y estancias largas de 28+ días)',
     direccion: 'Barrio Antiguo, primer cuadro de Monterrey (ubicación exacta en las instrucciones de Airbnb). El 7-Eleven está a 10 m; cerca del Hospital San Vicente.',
     resumen: 'Suites con decoración minimalista y moderna, ideales para viajes de trabajo: escritorio, WiFi rápido (hasta ~100 Mbps, verificado para videollamadas), factura y la mejor ubicación del Barrio Antiguo. Ubicación calificada 4.9–5.0 por los huéspedes.',
-    incluye: 'Minisplit frío/calor, ventilador de techo, WiFi verificado de alta velocidad, TV, agua caliente siempre, plancha, cortinas opacas, champú y jabón, entrada independiente y llegada autónoma con caja de seguridad para llaves. Estacionamiento gratis en la calle y estacionamientos de pago cerca.',
+    incluye: 'Aire frío/calefacción, ventilador de techo, WiFi verificado de alta velocidad, Smart TV (sin cuentas de streaming abiertas: el huésped usa las suyas), plancha, ganchos, una toalla por huésped, champú y jabón. Acceso con chapa digital: entras y sales a la hora que quieras.',
+    equipo: [
+      '8 habitaciones. Suite King Size #1 → 2 personas; matrimoniales #2 y #3 → 2 personas; #4 Individual/"Canguro" → 2 personas; individuales #7 y #8 → 1 persona, con baño exclusivo fuera de la habitación. Baño privado según la habitación. Sin visitas ni personas extra.',
+      'Chapa digital: el código debe teclearse con precisión; si se equivocan varias veces la chapa se puede bloquear, por eso hay que leer con calma las instrucciones.',
+      'Canal oficial: Airbnb (buscar "Barrio Inn Abasolo"). No pagos en efectivo ni con tarjeta en el lugar.',
+      'Factura: SÍ. Únicamente por WhatsApp con la Lic. Karina al +52 81 1908 8912 (mandar constancia de situación fiscal y a nombre de quién se hizo la reserva). Se emite dentro del mes hábil siguiente a la salida.',
+      'Estacionamiento: no hay propio. Afuera hay 3 cajones públicos (con suerte hay lugar). Es zona turística: estacionarse solo donde estén seguros de que es seguro. Gustavo Sánchez (externo, de confianza) asesora dónde dejar el auto: +52 483 100 6475.',
+      'Sin guarda equipaje.',
+      'Agua caliente: abrir la llave del lado IZQUIERDO y dejarla correr unos minutos.',
+    ],
     reglas: [
       'Se aceptan estancias largas de 28 días o más.',
       'Cancelaciones: directamente con Airbnb, según la política de su reserva.',
     ],
     unidades: [
-      { n: '2', nombre: 'Suite #2', cama: 'matrimonial', personas: 2, extras: 'baño privado completo, sofá para dos, escritorio, mininevera', airbnb: '865916915126616151', destaca: '4.83★ con 119 reseñas — Favorito entre huéspedes' },
-      { n: '3', nombre: 'Suite #3', cama: 'doble', personas: 2, extras: 'baño privado completo, sofá, escritorio, cafetera', airbnb: '865921467779918007', destaca: '4.83★ con 90 reseñas' },
-      { n: '1', nombre: 'Suite #1', cama: 'doble', personas: 2, extras: 'baño privado completo, COCINA dentro de la suite (microondas, parrilla eléctrica, utensilios, mininevera), TV de 55", escritorio, sofá', airbnb: '858170155379617698', destaca: 'la única con cocina propia, ideal para estancias largas' },
-      { n: '7', nombre: 'Habitación pequeña #7', cama: 'individual', personas: 1, extras: 'compacta y económica, TV, escritorio; baño compartido a un costado (se limpia y surte diario); sin ventana', airbnb: '865924776443108695', destaca: '4.69★ con 178 reseñas, la más reservada' },
-      { n: '8', nombre: 'Habitación pequeña #8', cama: 'individual', personas: 1, extras: 'compacta y económica, TV, escritorio; baño compartido a un costado (se limpia y surte diario); sin ventana', airbnb: '865926407502521833', destaca: 'ubicación 5.0★' },
+      { n: '2', nombre: 'Habitación matrimonial #2', cama: 'matrimonial', personas: 2, extras: 'baño privado completo, sofá para dos, escritorio, mininevera', airbnb: '865916915126616151', destaca: '4.83★ con 119 reseñas — Favorito entre huéspedes' },
+      { n: '3', nombre: 'Habitación matrimonial #3', cama: 'matrimonial', personas: 2, extras: 'baño privado completo, sofá, escritorio, cafetera', airbnb: '865921467779918007', destaca: '4.83★ con 90 reseñas' },
+      { n: '1', nombre: 'Suite King Size #1', cama: 'king', personas: 2, extras: 'baño privado completo, COCINA dentro de la suite (microondas, parrilla eléctrica, utensilios, mininevera), TV de 55", escritorio, sofá', airbnb: '858170155379617698', destaca: 'la única con cocina propia, ideal para estancias largas' },
+      { n: '7', nombre: 'Habitación pequeña #7', cama: 'individual', personas: 1, extras: 'compacta y económica, TV, escritorio; baño EXCLUSIVO fuera de la habitación, a un costado; sin ventana', airbnb: '865924776443108695', destaca: '4.69★ con 178 reseñas, la más reservada' },
+      { n: '8', nombre: 'Habitación pequeña #8', cama: 'individual', personas: 1, extras: 'compacta y económica, TV, escritorio; baño EXCLUSIVO fuera de la habitación, a un costado; sin ventana', airbnb: '865926407502521833', destaca: 'ubicación 5.0★' },
     ],
   },
 
@@ -164,6 +200,16 @@ export const EDIFICIOS = {
       'Sin aval y sin papeleo: todo el proceso es desde la app de Belong.',
       'No hay plazo mínimo: los periodos son abiertos y el plazo se platica con el dueño. Para estancias cortas (semanas o días) el precio cambia y se cotiza con el dueño.',
       'Mascotas: SÍ se aceptan, platicándolo con el dueño y con un depósito extra que depende de la mascota (pez, ave, perro, gato, etc.).',
+    ],
+    equipo: [
+      'Reglas para quien SE HOSPEDA en Roma (documento del equipo): check-in desde las 3:00 pm, check-out a más tardar 11:00 am; no se puede estar en las instalaciones antes de las 3 pm ni después del check-out; para salir más tarde se reserva una noche extra con al menos 1 día de anticipación.',
+      'Departamentos por noche según el equipo: #12 suite matrimonial (hasta 4 personas), #14 suite matrimonial (2), #1, #2, #3, #4 y #9 con cama matrimonial (2 personas). Con cocina y baño privado. Capacidad estricta, sin visitas.',
+      'Canales oficiales: Airbnb (buscar "Barrio Inn Roma") y la página oficial de Barrio Inn. No reservas directas ni pagos en el lugar sin autorización de la administración.',
+      'Factura: en Roma NO se factura.',
+      'Estacionamiento: no hay estacionamiento ni estacionamientos privados cercanos.',
+      'Prohibido fumar y vapear dentro de departamentos e instalaciones. No fiestas ni reuniones.',
+      'Personal de limpieza: lunes a viernes 11:00 am–5:00 pm y sábados 11:00 am–3:00 pm.',
+      'WiFi: la red y contraseña vienen en las instrucciones / información del departamento (no las compartas por aquí).',
     ],
     comoReservar: [
       'Abrir el link de Belong del departamento.',
@@ -196,30 +242,53 @@ export const EDIFICIOS = {
 // ═══════════════════════════════════════════════════════════════════
 export const INFO_GENERAL = `
 # BARRIO INN — información general
-Hospedaje boutique en Monterrey, N.L. con 5 edificios: 4 en el Barrio Antiguo / Centro (Morelos, Hostal, Padre Mier, Abasolo) para estancias por noche, y 1 en la Roma, Zona Tec (renta mensual).
+Hospedaje boutique en Monterrey, N.L. con 5 edificios: 4 en el Barrio Antiguo / Centro (Morelos, ALDEA/Hostal, Padre Mier, Abasolo) para estancias por noche, y 1 en la Roma, Zona Tec.
 Página: ${SITIO} (es la presentación; cada edificio se reserva en su propio sistema).
 Instagram: https://www.instagram.com/barrioinn
 Anfitrión en Airbnb: José ("Pepe") y su equipo de coanfitriones — 4.73★ con más de 1,750 reseñas, responde en menos de una hora.
 
-## Común a los edificios de noche (Morelos, Hostal, Padre Mier, Abasolo)
-- Check-in a partir de las 3:00 pm · Check-out antes de las 11:00 am.
-- Sin recepción: llegada 100% autónoma a cualquier hora después de las 3 pm, con chapa digital / caja de llaves y código.
-- Reservas de Airbnb: las instrucciones y el código llegan por la app de Airbnb el día de llegada alrededor de las 2:00 pm. Reservas directas (Morelos y Padre Mier): las instrucciones llegan por el sistema de reservas / el equipo antes de la llegada.
-- Early check-in / late check-out: no se garantizan; lo seguro es reservar la noche anterior o una noche extra. Si insisten, ofrece consultarlo con el equipo.
-- Factura (CFDI): SÍ facturamos. Se genera y envía unos días después de terminar la estancia. En Airbnb, los datos fiscales se mandan por el chat de Airbnb.
-- Estacionamiento: no hay estacionamiento propio; hay estacionamientos públicos de pago a pocos metros (y en Abasolo, lugares en la calle).
-- Mascotas: oficialmente no se aceptan en estos 4 edificios, pero el dueño es abierto: ofrece consultarlo y escala. (En Roma SÍ, ver Roma.)
+## POLÍTICAS OFICIALES (documentos del equipo, dic-2026) — aplican a todos los edificios de noche
+Comunícalas de forma clara, amable y FIRME. Cuando algo contradiga una política (capacidad, visitas, horarios, asistencia o pagos), di con amabilidad que no es posible hacer excepciones. No ofrezcas "consultarlo" para estas reglas.
+- Check-in a partir de las 3:00 pm · Check-out a más tardar 11:00 am. Bajo ninguna circunstancia se entra antes de las 3 pm ni se sale después de las 11 am.
+- ¿Entrar antes de las 3 pm? → "Una disculpa, nuestro personal de limpieza está terminando tu habitación, por lo que no es posible recibirte antes del horario establecido."
+- ¿Late check-out pagado? → No existe esa opción. Para salir más tarde o quedarse más, debe reservar una noche adicional con al menos 1 día de anticipación y antes de que termine su estancia. Si la habitación ya está reservada por otra persona, debe desocupar a las 11 am y, si hizo nueva reserva, vuelve a entrar desde las 3 pm.
+- Capacidad máxima estricta: no se permiten visitas ni personas adicionales a las de la reserva.
+- Hospedaje 100% automatizado, SIN recepción. Acceso con chapas digitales: teclear el código con precisión y leer con calma TODAS las instrucciones que se le envían.
+- NO hay asistencia 24 horas. Personal (limpieza) disponible lunes a viernes 11:00 am–5:00 pm y fines de semana 11:00 am–3:00 pm; no hay personal después de las 6:00 pm. Lo reportado fuera de horario se atiende en el siguiente horario disponible (normalmente al día siguiente). Por eso se recomienda llegar a partir de las 3 pm y en horario de personal, por si hay algún detalle con el acceso.
+- En cada habitación hay hojas informativas con las dudas frecuentes y qué hacer en cada caso: invita a consultarlas primero.
+- Este WhatsApp es el canal de comunicación de los huéspedes. Tú respondes dudas a cualquier hora; lo que requiera a una persona lo atiende el equipo en su horario.
+- Reservas SOLO por los canales oficiales de cada edificio. No se aceptan reservas directas por fuera ni pagos en efectivo o tarjeta en las instalaciones.
+- Si alguien reservó para otra persona, quien reservó es 100% responsable y debe pasarle toda la información, políticas e instrucciones. No se envían instrucciones a quien no hizo la reserva, y Barrio Inn no se hace responsable si el titular no las compartió.
+- Prohibido fumar y vapear dentro de habitaciones e instalaciones. No fiestas ni reuniones.
+- Smart TV sin cuentas de streaming abiertas: el huésped inicia sesión con las suyas.
+- Una toalla por huésped. Sin guarda equipaje antes del check-in ni después del check-out. Sin elevador.
+- Factura y estacionamiento: CAMBIAN según el edificio (ver cada edificio). Nunca des el correo o teléfono de factura de un edificio para otro.
+- Mascotas: oficialmente no se aceptan en los edificios de noche, pero el dueño es abierto: ofrece consultarlo y escala. (En Roma renta mensual SÍ, ver Roma.)
 - Zona: segura y céntrica, a pasos de bares, antros, restaurantes y museos.
+
+## RESPUESTAS OFICIALES A PROBLEMAS FRECUENTES (huéspedes hospedados)
+- ¿No hay luz? → "Es un problema en la zona del Barrio Antiguo; CFE ya está trabajando en resolverlo. Es externo a nosotros, por lo que desconocemos el tiempo de restablecimiento." Escala (normal) para que el equipo lo confirme.
+- ¿No hay agua? → "Es un problema en la zona del Barrio Antiguo y Agua y Drenaje de Monterrey ya está trabajando en resolverlo. Es externo a nosotros, por lo que desconocemos el tiempo de restablecimiento." Escala (normal).
+- ¿No sale agua caliente? → "Abre la llave y déjala correr unos minutos en lo que llega el agua caliente a tu habitación." (En Abasolo: la llave del lado izquierdo.) Si después de eso sigue fría, escala.
 
 ## Distancias desde el Barrio Antiguo
 Museo MARCO ~500 m · Macroplaza ~600 m · 7-Eleven 10–100 m · Estación de Metro ~1 km · Cintermex 2.9 km · Paseo Santa Lucía 3.3 km · CAS 3.3 km · Tec de Monterrey 3.8 km · Parque Fundidora 4 km (~10 min) · Estadio BBVA 10 km · Consulado de EE.UU. 15.6 km · San Pedro ~10 min en auto.
 
+## SAN JERÓNIMO SUITES (6ª locación que atiende este mismo WhatsApp — marca y administración propias, no es un edificio "Barrio Inn")
+Atiéndela igual que las demás. No la mezcles con Barrio Inn: sus políticas, factura y estacionamiento son SOLO los de abajo.
+- 26 habitaciones con baño privado. Matrimoniales (106, 201–205, 207, 301–305, 307) y Suites King Size (101–105, 208–210, 306, 308–310): 2 personas máximo. Sin visitas.
+- Check-in 3:00 pm, check-out 11:00 am. Salida tardía sin reserva genera una multa de $2,500 MXN. No hay late check-out pagado; para quedarse más se reserva noche extra con 1 día de anticipación.
+- Hospedaje automatizado sin recepción, chapas digitales. Smart TV sin cuentas abiertas, aire frío/calefacción, una toalla por huésped.
+- SÍ tiene estacionamiento propio, a disponibilidad (no se apartan lugares). SÍ tiene elevador. Sin guarda equipaje.
+- Factura: únicamente por correo a factura.sanjemo@gmail.com con comprobante de la plataforma, constancia de situación fiscal y correo de envío; dentro de 5 días hábiles después de la salida.
+- Reservas: Airbnb, Booking.com y Expedia (buscar "San Jeronimo Suites") y su página oficial.
+
 ## Guía rápida para recomendar
 - Lo más económico por noche → individuales del Hostal (con alberca) o de Padre Mier; habitaciones pequeñas de Abasolo.
-- Baño privado por noche → Morelos (todas), Abasolo Suites #1/#2/#3, Padre Mier Suites King #14/#15/#16.
-- Parejas → Morelos Queen/Matrimonial/King, Abasolo Suite #2 (favorita), Hostal #01, Padre Mier matrimoniales o Suite King.
+- Baño privado por noche → Morelos (todas), Abasolo #1 (King) y matrimoniales, Padre Mier Suites King #14/#15/#16, suites King de ALDEA.
+- Parejas → Morelos Queen/Matrimonial/King, Abasolo #2 (favorita), ALDEA #01, Padre Mier matrimoniales o Suite King.
 - Viaje de trabajo / home office → Abasolo (escritorio + WiFi verificado), Padre Mier Suite #16 (escritorio), Morelos.
-- Estancia de semanas → Abasolo Suite #1 (cocina propia, 28+ días); de meses o estudiantes del Tec → Roma.
+- Estancia de semanas → Abasolo #1 (cocina propia, 28+ días); de meses o estudiantes del Tec → Roma.
 - Grupos → varias habitaciones en Morelos o Padre Mier (motor con varias habitaciones en una reserva).
 - Ambiente social y alberca → Hostal.
 `.trim();
@@ -314,7 +383,7 @@ function textoEdificio(id, e) {
   if (e.incluye) L.push(`Incluye: ${e.incluye}`);
   if (e.banos) L.push(`Baños: ${e.banos}`);
   if (e.precioReferencia) L.push(`Precio de referencia: ${e.precioReferencia}`);
-  for (const [titulo, lista] of [['Condiciones', e.condiciones], ['Políticas', e.politicas], ['Reglas', e.reglas], ['Cómo reservar', e.comoReservar], ['Notas', e.notas]]) {
+  for (const [titulo, lista] of [['Datos y políticas OFICIALES del equipo (mandan sobre cualquier otro dato)', e.equipo], ['Condiciones', e.condiciones], ['Políticas', e.politicas], ['Reglas', e.reglas], ['Cómo reservar', e.comoReservar], ['Notas', e.notas]]) {
     if (lista?.length) L.push(`${titulo}:\n${lista.map((x, i) => `  ${titulo === 'Cómo reservar' ? `${i + 1}.` : '-'} ${x}`).join('\n')}`);
   }
   L.push('Unidades:');

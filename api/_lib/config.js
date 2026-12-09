@@ -55,7 +55,9 @@ export function esHorarioOficina(fecha = new Date()) {
   }).formatToParts(fecha);
   const dia = partes.find(p => p.type === 'weekday')?.value;
   const hora = Number(partes.find(p => p.type === 'hour')?.value) % 24;
-  return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(dia) && hora >= 11 && hora < 18;
+  // Horario del personal (documentos del equipo, dic-2026): lun–vie 11:00–18:00 · sáb y dom 11:00–15:00
+  if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(dia)) return hora >= 11 && hora < 18;
+  return hora >= 11 && hora < 15;
 }
 
 export function ahoraMonterrey(fecha = new Date()) {
