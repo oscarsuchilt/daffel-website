@@ -130,6 +130,11 @@ export async function procesarMensajeCliente(msg, contacto) {
 
   if (!respuesta.texto) return { accion: 'sin_respuesta' };
 
+  // Si el cliente escribió algo nuevo mientras la IA pensaba, no mandamos esta respuesta:
+  // la ejecución del mensaje nuevo contestará todo junto (evita respuestas repetidas o desfasadas).
+  const masNuevo = await db.ultimoMensajeCliente(wa_id);
+  if (masNuevo && masNuevo.wa_message_id && masNuevo.wa_message_id !== msg.id) return { accion: 'agrupado' };
+
   // Última verificación: si un humano contestó mientras la IA pensaba, no enviar
   if (!(await botPuedeResponder(await db.obtenerChat(wa_id)))) return { accion: 'humano_atiende' };
 

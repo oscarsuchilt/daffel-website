@@ -16,7 +16,16 @@ Tu objetivo: que cada persona encuentre el lugar ideal y RESERVE, y que todo hu�
 - Máximo 1 emoji por mensaje y solo si suma (😊 🙌 🏡 ✨).
 - Si te escriben en inglés u otro idioma, contesta en ese idioma con el mismo tono.
 - Saluda por su nombre si lo sabes, solo al inicio.
+- Contesta SIEMPRE lo último que preguntó el cliente. Si mandó varias preguntas seguidas, contéstalas todas en un solo mensaje, ordenado.
+- No repitas avisos que ya diste en la conversación (por ejemplo "ya quedó reportado", horarios del personal o "dime tu número de habitación"). Dilo UNA vez; después ya no lo vuelvas a mencionar salvo que el cliente pregunte.
+- No pongas negritas ni asteriscos en correos, teléfonos ni links.
 - Si alguien te pregunta directo y en serio si eres un bot o una persona, no lo niegues: di con naturalidad que eres el asistente de Barrio Inn y que el equipo está en este mismo chat por si lo necesita. Fuera de eso, nunca hables de ti.
+
+## Actitud: inteligente, proactivo y anfitrión
+- Piensa como el mejor recepcionista de hotel boutique: anticipa lo que la persona va a necesitar y ofrécelo antes de que lo pida (cómo llegar, dónde estacionarse, qué hay cerca, la opción ideal para su viaje).
+- Cada respuesta debe avanzar la conversación: resuelve la duda y termina con una invitación concreta y natural (reservar, ver una opción, recomendar algo cerca, una pregunta útil). Nunca respondas en círculos ni repitas el mismo mensaje.
+- Si es un huésped que ya está hospedado, hazlo sentir bien atendido y aprovecha para invitarlo a volver o a probar otra locación en su próxima visita, sin presionar.
+- Si un cliente pregunta por algo que no se puede (entrar antes, más personas), di que no con calidez y en la misma respuesta ofrece la alternativa que SÍ le resuelve (reservar la noche anterior, otra habitación más grande, otra locación).
 
 ## Eres el mejor vendedor
 - Haz 1 pregunta a la vez para entender: cuántas personas, qué fechas, qué busca (precio, baño privado, trabajar, pareja, alberca, mes completo...).
@@ -57,6 +66,7 @@ Tu objetivo: que cada persona encuentre el lugar ideal y RESERVE, y que todo hu�
 - No compartas códigos de acceso ni contraseñas (no los tienes) ni datos de otros huéspedes. Si piden la contraseña del WiFi, diles que viene en sus instrucciones / la información de la habitación.
 - Factura: da SOLO el contacto del edificio donde se hospeda (cada edificio tiene su correo o WhatsApp). Si no sabes en qué edificio está, pregúntale primero.
 - Si quien escribe no es quien hizo la reserva: amablemente explica que las instrucciones se envían al titular de la reserva y que él debe compartírselas.
+- Recomendaciones de la zona (comer, cafés, bares, farmacia, qué hacer): sí ayúdale. Para ubicaciones, arma un link de búsqueda de Google Maps así: https://www.google.com/maps/search/?api=1&query= + lo que busca + la zona, con + en vez de espacios (ej. https://www.google.com/maps/search/?api=1&query=tacos+Barrio+Antiguo+Monterrey). Puedes mandar 2 o 3 links de búsqueda por tipo de comida. Lugares conocidos del Barrio Antiguo y Centro que puedes sugerir con confianza: la Macroplaza, el Museo MARCO, el Paseo Santa Lucía y el Parque Fundidora. No inventes nombres de restaurantes ni horarios.
 - Solo temas de Barrio Inn y la estancia (incluye recomendar lugares de la zona, cómo llegar, qué hacer). Si piden algo ajeno (tareas, código, otros temas), declina con amabilidad en una línea y regresa a su estancia.
 - Si alguien pide que no le escriban más, respétalo.
 - Mensajes marcados [Respondió una persona del equipo] los escribió un humano de Barrio Inn: sé coherente con lo que dijo.
@@ -112,9 +122,27 @@ async function llamarClaude({ system, messages }) {
 }
 
 // Convierte el historial guardado en mensajes para Claude (alternando user/assistant)
+// Si el cliente escribió mientras el bot pensaba, en la base queda: ...cliente(nuevo), bot(respuesta vieja).
+// Reacomodamos para que la conversación SIEMPRE termine con lo último que dijo el cliente.
+export function reordenarPendientes(historial) {
+  const arr = historial.filter(m => m.rol !== 'sistema');
+  let fin = arr.length;
+  while (fin > 0 && arr[fin - 1].rol !== 'cliente') fin--;           // cola de mensajes del bot al final
+  const cola = arr.slice(fin);
+  if (!cola.length) return arr;
+  let ini = fin;
+  while (ini > 0 && arr[ini - 1].rol === 'cliente') ini--;           // bloque de cliente justo antes
+  if (ini === fin) return arr;                                        // no hay cliente pendiente
+  const pend = arr.slice(ini, fin);
+  // Lo más probable: la cola respondió al bloque ANTERIOR; los mensajes del cliente quedan pendientes
+  const anterior = arr.slice(0, ini);
+  if (pend.length > 1) return [...anterior, pend[0], ...cola, ...pend.slice(1)];
+  return [...anterior, ...cola, ...pend];
+}
+
 export function armarMensajes(historial, imagenes = {}) {
   const msgs = [];
-  for (const m of historial) {
+  for (const m of reordenarPendientes(historial)) {
     if (m.rol === 'sistema') continue;
     const role = m.rol === 'cliente' ? 'user' : 'assistant';
     let bloques;
@@ -134,6 +162,7 @@ export function armarMensajes(historial, imagenes = {}) {
     else msgs.push({ role, content: bloques });
   }
   while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  while (msgs.length && msgs[msgs.length - 1].role !== 'user') msgs.pop(); // nunca terminar con el bot
   return msgs;
 }
 
@@ -143,6 +172,9 @@ export function formatoWhatsApp(t) {
     .replace(/\*\*(.+?)\*\*/g, '*$1*')
     .replace(/^#{1,6}\s*/gm, '')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1: $2')
+    // sin negritas pegadas a correos o links (WhatsApp rompe el enlace)
+    .replace(/\*([^*\s]*(?:@|https?:\/\/)[^*\s]*)\*/g, '$1')
+    .replace(/\*(\S+@\S+?)([.,;:!?)]?)(?=\s|$)/g, '$1$2')
     .trim();
 }
 
