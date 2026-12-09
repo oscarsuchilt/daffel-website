@@ -7,6 +7,7 @@
 //   POST { accion:'responder', wa_id, texto }   → contestar como humano (pausa al bot)
 //   POST { accion:'modo', wa_id, modo:'bot'|'humano' }
 //   POST { accion:'resuelto', wa_id }           → quitar la alerta "necesita humano"
+//   POST { accion:'locacion', wa_id, locacion } → asignar el chat a una locación
 // ═══════════════════════════════════════════════════════════════════
 import crypto from 'node:crypto';
 import { CONFIG } from './_lib/config.js';
@@ -80,6 +81,13 @@ export async function POST(request) {
         ? { modo: 'bot', pausado_hasta: null }
         : { modo: 'humano', pausado_hasta: null }); // null = pausado sin vencimiento hasta reactivarlo
       await db.guardarMensaje({ wa_id, rol: 'sistema', texto: body.modo === 'bot' ? 'Bot reactivado desde la bandeja' : 'Bot pausado desde la bandeja', tipo: 'nota' });
+      return json({ ok: true, chat });
+    }
+
+    if (body.accion === 'locacion') {
+      const validas = ['morelos', 'hostal', 'padremier', 'abasolo', 'roma', 'sanjeronimo'];
+      const loc = validas.includes(body.locacion) ? body.locacion : null;
+      const chat = await db.guardarChat(wa_id, { locacion: loc });
       return json({ ok: true, chat });
     }
 
