@@ -13,6 +13,7 @@ import crypto from 'node:crypto';
 import { CONFIG } from './_lib/config.js';
 import * as db from './_lib/db.js';
 import * as wa from './_lib/whatsapp.js';
+import * as fb from './_lib/messenger.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -25,7 +26,12 @@ function autorizado(request) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-const soloDigitos = s => String(s || '').replace(/\D/g, '');
+// Id de chat válido: número de WhatsApp (solo dígitos) o "fb_<PSID>" de Messenger
+const soloDigitos = s => {
+  const t = String(s || '').trim();
+  if (fb.esMessenger(t)) { const d = fb.psidDe(t).replace(/\D/g, ''); return d ? fb.PREFIJO + d : ''; }
+  return t.replace(/\D/g, '');
+};
 
 export async function GET(request) {
   if (!autorizado(request)) return json({ error: 'No autorizado' }, 401);
@@ -59,12 +65,16 @@ export async function POST(request) {
       const texto = String(body.texto || '').trim();
       if (!texto) return json({ error: 'Mensaje vacío' }, 400);
       let ids;
+      const esFb = fb.esMessenger(wa_id);
       try {
-        ids = await wa.enviarTexto(wa_id, texto);
+        ids = esFb ? await fb.enviarTexto(wa_id, texto) : await wa.enviarTexto(wa_id, texto);
       } catch (e) {
-        // 131047 = pasaron más de 24 h desde el último mensaje del cliente
-        const fuera = e.codigo === 131047 || /24/.test(e.message);
-        return json({ error: fuera ? 'Pasaron más de 24 h desde el último mensaje del cliente: WhatsApp solo permite escribirle con una plantilla aprobada.' : e.message }, 502);
+        // WhatsApp 131047 / Messenger 2018278 = pasaron más de 24 h desde el último mensaje del cliente
+        const fuera = esFb ? e.fueraDeVentana : (e.codigo === 131047 || /24/.test(e.message));
+        return json({ error: fuera
+          ? (esFb ? 'Pasaron más de 24 h desde el último mensaje del cliente: Messenger ya no deja escribirle hasta que vuelva a escribir.'
+                  : 'Pasaron más de 24 h desde el último mensaje del cliente: WhatsApp solo permite escribirle con una plantilla aprobada.')
+          : e.message }, 502);
       }
       await db.guardarMensaje({ wa_id, wa_message_id: ids[0] || null, rol: 'humano', texto, meta: { ids, via: 'bandeja' } });
       const pausa = new Date(Date.now() + CONFIG.HUMANO_PAUSA_HORAS * 3600 * 1000).toISOString();
