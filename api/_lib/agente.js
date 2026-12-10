@@ -243,13 +243,16 @@ export function herramientaLink({ edificio, unidad, check_in, check_out, adultos
  * @param onEscalar  async ({urgencia,motivo,resumen}) => void
  * @returns { texto, escalado }
  */
-export async function responder({ historial, nombreCliente, imagenes = {}, onEscalar, locacion = null }) {
+export async function responder({ historial, nombreCliente, imagenes = {}, onEscalar, locacion = null, canal = 'whatsapp' }) {
   const enOficina = esHorarioOficina();
   const contexto = `Fecha y hora actual en Monterrey: ${ahoraMonterrey()}. ` +
     (enOficina
       ? 'El equipo SÍ está en horario ahora: si escalas, dile que una persona le escribe en breve aquí mismo.'
       : 'El equipo NO está en horario ahora (personal: lun–vie 11:00–18:00, sáb y dom 11:00–15:00): si escalas, dile con calidez y claridad que ya quedó registrado y que el equipo lo atiende aquí mismo en el siguiente horario disponible (no hay asistencia presencial 24 h). Tú sí puedes seguir resolviendo dudas con la información que tienes.') +
-    (nombreCliente ? ` El cliente aparece en WhatsApp como "${nombreCliente}".` : '') +
+    (canal === 'messenger'
+      ? ' CANAL: este chat es por MESSENGER de Facebook (no WhatsApp). Messenger no muestra negritas: no uses asteriscos. Cuando digas que el equipo le contesta, di "aquí mismo en Messenger". Si prefiere WhatsApp, puedes darle el WhatsApp de Barrio Inn: +52 81 3410 9427 (wa.me/528134109427).'
+      : '') +
+    (nombreCliente ? ` El cliente aparece como "${nombreCliente}".` : '') +
     (locacion ? ` Locación registrada de este chat: ${locacion} (si el cliente menciona otra, usa la nueva).` : ' Aún no se sabe en qué locación está o le interesa.');
 
   // El bloque grande (instrucciones + info + catálogo) se cachea en Anthropic → más barato y rápido

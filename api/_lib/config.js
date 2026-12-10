@@ -20,6 +20,11 @@ export const CONFIG = {
   WEBHOOK_KEY: env('WEBHOOK_KEY'),               // opcional: clave en la URL (?k=...) — útil con 360dialog, que no firma
   GRAPH_VERSION: env('GRAPH_VERSION', 'v23.0'),
 
+  // ── Messenger (página de Facebook) ──
+  FB_PAGE_TOKEN: env('FB_PAGE_TOKEN'),                       // token de la página Barrio Inn (permanente)
+  FB_VERIFY_TOKEN: env('FB_VERIFY_TOKEN') || env('WA_VERIFY_TOKEN'), // por defecto el mismo que WhatsApp
+  FB_APP_ID: env('FB_APP_ID', '881149938389437'),            // app "Barrio Inn Bot": sirve para ignorar los ecos del propio bot
+
   // ── IA (Claude) ──
   ANTHROPIC_API_KEY: env('ANTHROPIC_API_KEY'),
   CLAUDE_MODEL: env('CLAUDE_MODEL', 'claude-sonnet-5-5'),
