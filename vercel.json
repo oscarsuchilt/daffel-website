@@ -1,17 +1,38 @@
 {
   "rewrites": [
-    { "source": "/morelos", "destination": "/morelos.html" },
-    { "source": "/administrador", "destination": "/administrador.html" },
-    { "source": "/bandeja", "destination": "/bandeja.html" }
+    {
+      "source": "/morelos",
+      "destination": "/morelos.html"
+    },
+    {
+      "source": "/administrador",
+      "destination": "/administrador.html"
+    },
+    {
+      "source": "/bandeja",
+      "destination": "/bandeja.html"
+    }
   ],
   "functions": {
-    "api/whatsapp.js": { "maxDuration": 60 },
-    "api/bandeja.js": { "maxDuration": 20 }
+    "api/whatsapp.js": {
+      "maxDuration": 60
+    },
+    "api/bandeja.js": {
+      "maxDuration": 20
+    },
+    "api/messenger.js": {
+      "maxDuration": 60
+    }
   },
   "headers": [
     {
       "source": "/bandeja",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

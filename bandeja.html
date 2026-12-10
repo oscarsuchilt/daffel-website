@@ -49,6 +49,11 @@ header{height:56px;background:#fff;border-bottom:1px solid var(--g200);display:f
 .filtros{display:flex;gap:.4rem;padding:.85rem 1rem;border-bottom:1px solid var(--g100);position:sticky;top:0;background:#fff;z-index:1}
 .f{font-size:12px;font-weight:600;padding:.35rem .8rem;border-radius:100px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;color:var(--g600)}
 .f.on{background:#111;color:#fff;border-color:#111}
+.filtros-canal{display:flex;gap:.35rem;padding:.6rem 1rem 0;background:#fff;flex-wrap:wrap}
+.fc{font-size:11.5px;font-weight:600;padding:.28rem .7rem;border-radius:100px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;color:var(--g600)}
+.fc.on{background:#111;color:#fff;border-color:#111}
+.fc .n{font-size:10px;opacity:.7}
+.canal{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.18rem .55rem;border-radius:100px}
 .filtros-loc{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem 1rem;border-bottom:1px solid var(--g100);background:#fff}
 .fl{font-size:11.5px;font-weight:600;padding:.28rem .7rem;border-radius:100px;border:1.5px solid var(--g200);background:#fff;cursor:pointer;color:var(--g600);white-space:nowrap;display:flex;align-items:center;gap:.35rem}
 .fl .dot{width:8px;height:8px;border-radius:50%}
@@ -132,6 +137,7 @@ header{height:56px;background:#fff;border-bottom:1px solid var(--g200);display:f
         <button class="f" data-f="atender">Por atender</button>
         <button class="f" data-f="humano">Con humano</button>
       </div>
+      <div class="filtros-canal" id="filtrosCanal"></div>
       <div class="filtros-loc" id="filtrosLoc"></div>
       <div id="lista"></div>
     </aside>
@@ -148,6 +154,19 @@ let chats = [];
 let actual = null;
 let filtro = 'todos';
 let filtroLoc = 'todas';
+let filtroCanal = 'todos';
+const esFb = id => String(id || '').startsWith('fb_');
+function pillCanal(id){
+  return esFb(id)
+    ? '<span class="canal" style="background:#e7f0ff;color:#0866ff">Messenger</span>'
+    : '<span class="canal" style="background:#e6f7ec;color:#128c4a">WhatsApp</span>';
+}
+function pintarFiltrosCanal(){
+  const n = k => k === 'todos' ? chats.length : chats.filter(c => k === 'fb' ? esFb(c.wa_id) : !esFb(c.wa_id)).length;
+  const op = [['todos','Todos los canales'],['wa','WhatsApp'],['fb','Messenger']];
+  $('filtrosCanal').innerHTML = op.map(([k,t]) => `<button class="fc${filtroCanal===k?' on':''}" data-c="${k}">${t} <span class="n">${n(k)}</span></button>`).join('');
+  $('filtrosCanal').querySelectorAll('.fc').forEach(b => b.onclick = () => { filtroCanal = b.dataset.c; pintarLista(); });
+}
 const LOC = {
   morelos:     { n: 'Morelos',      c: '#2563eb' },
   hostal:      { n: 'ALDEA',        c: '#0f8a6a' },
@@ -186,7 +205,7 @@ function hora(iso){
     ? d.toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'})
     : d.toLocaleDateString('es-MX', {day:'numeric', month:'short'}) + ' ' + d.toLocaleTimeString('es-MX', {hour:'2-digit', minute:'2-digit'});
 }
-function tel(wa){ return '+' + wa; }
+function tel(wa){ return esFb(wa) ? 'Messenger · Facebook' : '+' + wa; }
 function botPausado(c){
   if(c.modo !== 'humano') return false;
   return !c.pausado_hasta || new Date(c.pausado_hasta) > new Date();
@@ -244,6 +263,9 @@ function pintarLista(){
   let lista = chats;
   if(filtro === 'atender') lista = lista.filter(c => c.necesita_humano);
   if(filtro === 'humano') lista = lista.filter(botPausado);
+  if(filtroCanal === 'fb') lista = lista.filter(c => esFb(c.wa_id));
+  else if(filtroCanal === 'wa') lista = lista.filter(c => !esFb(c.wa_id));
+  pintarFiltrosCanal();
   if(filtroLoc === 'sin') lista = lista.filter(c => !LOC[c.locacion]);
   else if(filtroLoc !== 'todas') lista = lista.filter(c => c.locacion === filtroLoc);
   pintarFiltrosLoc();
@@ -252,7 +274,7 @@ function pintarLista(){
   $('lista').innerHTML = lista.map(c => {
     const nombre = c.nombre || tel(c.wa_id);
     const urg = c.necesita_humano && c.urgencia === 'urgente';
-    const tags = [pillLoc(c.locacion)];
+    const tags = [pillCanal(c.wa_id), pillLoc(c.locacion)];
     if(c.necesita_humano) tags.push(urg ? '<span class="pill pill-red">Urgente</span>' : '<span class="pill pill-amber">Por atender</span>');
     tags.push(botPausado(c) ? '<span class="pill pill-gray">Humano</span>' : '<span class="pill pill-green">Bot</span>');
     return `<div class="item${actual===c.wa_id?' sel':''}${urg?' urg':''}" data-id="${esc(c.wa_id)}">
@@ -306,7 +328,9 @@ async function cargarChat(scroll){
           <option value="">Sin locación</option>
           ${Object.entries(LOC).map(([k,v]) => `<option value="${k}"${c.locacion===k?' selected':''}>${v.n}</option>`).join('')}
         </select>
-        <a class="btn btn-ghost" href="https://wa.me/${esc(id)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir en WhatsApp</a>
+        ${esFb(id)
+          ? '<a class="btn btn-ghost" href="https://business.facebook.com/latest/inbox/messenger" target="_blank" rel="noopener" style="text-decoration:none">Abrir en Business Suite</a>'
+          : `<a class="btn btn-ghost" href="https://wa.me/${esc(id)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir en WhatsApp</a>`}
         ${pausado
           ? '<button class="btn btn-green" id="modoBtn" data-m="bot">Reactivar bot</button>'
           : '<button class="btn btn-dark" id="modoBtn" data-m="humano">Tomar chat (pausar bot)</button>'}
@@ -315,7 +339,7 @@ async function cargarChat(scroll){
     ${c.necesita_humano ? `<div class="alerta ${c.urgencia==='urgente'?'':'normal'}"><span><b>${c.urgencia==='urgente'?'Urgente':'Por atender'}:</b> ${esc(c.motivo_escalado || 'El bot pidió ayuda')}</span><button class="btn btn-ghost" id="resueltoBtn">Marcar resuelto</button></div>` : ''}
     <div class="msgs">${(d.mensajes||[]).map(m => `<div class="b ${esc(m.rol)}">${etiquetaRol[m.rol] ? `<div class="who">${etiquetaRol[m.rol]}</div>` : ''}${linkify(m.texto || '['+(m.tipo||'mensaje')+']')}<div class="t">${hora(m.creado_at)}</div></div>`).join('') || '<div class="vacio">Sin mensajes.</div>'}</div>
     <div class="composer"><textarea id="txt" rows="1" placeholder="Escribe como equipo de Barrio Inn…"></textarea><button class="btn btn-dark" id="enviar">Enviar</button></div>
-    <div class="hint">Al enviar, el bot se pausa en este chat. WhatsApp solo deja escribir libremente dentro de 24 h del último mensaje del cliente.</div>`;
+    <div class="hint">Al enviar, el bot se pausa en este chat. ${esFb(id) ? 'Messenger' : 'WhatsApp'} solo deja escribir libremente dentro de 24 h del último mensaje del cliente.</div>`;
 
   $('txt').value = borrador;
   if(teniaFoco) $('txt').focus();
